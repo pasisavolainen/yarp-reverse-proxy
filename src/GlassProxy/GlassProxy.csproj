@@ -7,4 +7,8 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\GlassProxy.Common\GlassProxy.Common.csproj" />
+  </ItemGroup>
+
 </Project>
