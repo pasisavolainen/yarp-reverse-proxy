@@ -18,6 +18,9 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 
+// Host the app under /ui
+app.UsePathBase("/ui");
+
 app.UseAntiforgery();
 
 app.MapStaticAssets();
