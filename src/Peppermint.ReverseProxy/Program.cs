@@ -1,6 +1,7 @@
-using Peppermint.ReverseProxy.Configuration;
-using Peppermint.ReverseProxy.Resources;
 using System.Runtime.CompilerServices;
+using GlassProxy.Common;
+using GlassProxy.Common.Configuration;
+using GlassProxy.Common.Resources;
 
 [assembly: InternalsVisibleTo("Peppermint.ReverseProxy.Tests")]
 

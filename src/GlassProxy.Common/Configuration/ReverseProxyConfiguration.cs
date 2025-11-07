@@ -1,6 +1,7 @@
-﻿using Peppermint.ReverseProxy.Resources;
+﻿using GlassProxy.Common.Resources;
+using Microsoft.Extensions.Configuration;
 
-namespace Peppermint.ReverseProxy.Configuration;
+namespace GlassProxy.Common.Configuration;
 
 /// <summary>
 /// Reverse proxy configuration.

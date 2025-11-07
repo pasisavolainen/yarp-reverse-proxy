@@ -1,4 +1,4 @@
-﻿namespace Peppermint.ReverseProxy;
+﻿namespace GlassProxy.Common;
 
 public class CaptureOptions
 {

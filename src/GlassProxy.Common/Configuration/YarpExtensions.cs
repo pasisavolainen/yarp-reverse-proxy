@@ -1,7 +1,9 @@
-﻿using Peppermint.ReverseProxy.Resources;
-using Peppermint.ReverseProxy.Transforms;
+﻿using GlassProxy.Common.Resources;
+using GlassProxy.Common.Transforms;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Peppermint.ReverseProxy.Configuration;
+namespace GlassProxy.Common.Configuration;
 
 /// <summary>
 /// Yarp extensions.

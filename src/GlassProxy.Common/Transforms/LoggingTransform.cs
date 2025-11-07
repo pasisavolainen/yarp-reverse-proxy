@@ -2,7 +2,7 @@
 using Yarp.ReverseProxy.Transforms;
 using Yarp.ReverseProxy.Transforms.Builder;
 
-namespace Peppermint.ReverseProxy.Transforms;
+namespace GlassProxy.Common.Transforms;
 
 public class LoggingTransform(IOptionsMonitor<CaptureOptions> options) : ITransformProvider
 {

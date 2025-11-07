@@ -8,9 +8,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Peppermint.ReverseProxy.Tests", "tests\Peppermint.ReverseProxy.Tests\Peppermint.ReverseProxy.Tests.csproj", "{3239DF7C-787D-41D0-8BAB-9331BB9203A5}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. src", "1. src", "{5EAC4EC1-7B19-4439-A5C9-2D38A14C990D}"
-	ProjectSection(SolutionItems) = preProject
-		todo.md = todo.md
-	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2. tests", "2. tests", "{0FAD5D2A-5A7C-4D9D-8A07-D731ED708480}"
 EndProject
@@ -37,6 +34,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "0. misc", "0. misc", "{F639
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlassProxy", "src\GlassProxy\GlassProxy.csproj", "{7D97ADE1-086D-476C-B659-4690A5D63D70}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlassProxy.Common", "src\GlassProxy.Common\GlassProxy.Common.csproj", "{3F35A1A3-6906-44F3-9E38-8E0C2A8ED03D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,6 +58,10 @@ Global
 		{7D97ADE1-086D-476C-B659-4690A5D63D70}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7D97ADE1-086D-476C-B659-4690A5D63D70}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7D97ADE1-086D-476C-B659-4690A5D63D70}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F35A1A3-6906-44F3-9E38-8E0C2A8ED03D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F35A1A3-6906-44F3-9E38-8E0C2A8ED03D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F35A1A3-6906-44F3-9E38-8E0C2A8ED03D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F35A1A3-6906-44F3-9E38-8E0C2A8ED03D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,6 +70,7 @@ Global
 		{9C251F8D-9F1F-4B89-BA28-394814D5BD48} = {5EAC4EC1-7B19-4439-A5C9-2D38A14C990D}
 		{3239DF7C-787D-41D0-8BAB-9331BB9203A5} = {0FAD5D2A-5A7C-4D9D-8A07-D731ED708480}
 		{7D97ADE1-086D-476C-B659-4690A5D63D70} = {5EAC4EC1-7B19-4439-A5C9-2D38A14C990D}
+		{3F35A1A3-6906-44F3-9E38-8E0C2A8ED03D} = {5EAC4EC1-7B19-4439-A5C9-2D38A14C990D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FB64BA97-AD4A-491D-9F57-8CBD68459F3F}
