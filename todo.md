@@ -1,0 +1,11 @@
+- capture proxied requests and responses
+	- store in memory only?
+	- store to disk (json/yaml)?
+	- redact sensitive info (configurable)
+		- headers
+			- body (regex?)
+- 
+- - ui to edit capture (blazor?)
+- ui to view captures (keep in memory only?)
+- read config from yaml, combine it
+	- should be able to add these dynamically (per proxied url slug)
