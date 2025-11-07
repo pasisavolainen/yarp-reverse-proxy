@@ -2,6 +2,7 @@
 @attribute [StreamRendering]
 
 @using System.Linq
+@using System
 @using Yarp.ReverseProxy.Configuration
 @inject IProxyConfigProvider ProxyConfigProvider
 
@@ -22,7 +23,12 @@ else
     <ul>
         @foreach (var r in _routes)
         {
-            <li><strong>@r.RouteId</strong> — <code>@(r.Match?.Path ?? "<no path>")</code></li>
+            <li>
+                <strong>
+                    <a href="@($"/routes/details/{Uri.EscapeDataString(r.RouteId)}")">@r.RouteId</a>
+                </strong>
+                &nbsp;—&nbsp;<code>@(r.Match?.Path ?? "<no path>")</code>
+            </li>
         }
     </ul>
 }

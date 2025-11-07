@@ -1,0 +1,95 @@
+@page "/routes/details/{RouteId}"
+@attribute [StreamRendering]
+
+@using System.Linq
+@using System.Text.Json
+@using Yarp.ReverseProxy.Configuration
+@inject IProxyConfigProvider ProxyConfigProvider
+@inject NavigationManager NavigationManager
+
+<PageTitle>Route details</PageTitle>
+
+<h1>Route details</h1>
+
+@if (_route is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <dl>
+        <dt>RouteId</dt>
+        <dd>@_route.RouteId</dd>
+
+        <dt>ClusterId</dt>
+        <dd>@_route.ClusterId</dd>
+
+        <dt>Match.Path</dt>
+        <dd><pre>@(_route.Match?.Path ?? "<no path>")</pre></dd>
+
+        <dt>Match.Methods</dt>
+        <dd>@(FormatEnumerable(_route.Match?.Methods))</dd>
+
+        <dt>Match.Hosts</dt>
+        <dd>@(FormatEnumerable(_route.Match?.Hosts))</dd>
+
+        <dt>Transforms</dt>
+        <dd><code>@_transformsJson</code></dd>
+
+        <dt>Cluster (summary)</dt>
+        <dd>
+            @if (_cluster is null)
+            {
+                <em>Cluster not found</em>
+            }
+            else
+            {
+                <div><strong>@_cluster.ClusterId</strong></div>
+                <div><pre>@_clusterDestinationsJson</pre></div>
+            }
+        </dd>
+    </dl>
+
+    <button class="btn btn-secondary" @onclick="GoBack">Back</button>
+}
+
+@code {
+    [Parameter]
+    public string? RouteId { get; set; }
+
+    private RouteConfig? _route;
+    private ClusterConfig? _cluster;
+    private string _transformsJson = "";
+    private string _clusterDestinationsJson = "";
+
+    protected override void OnParametersSet()
+    {
+        var cfg = ProxyConfigProvider?.GetConfig();
+        if (string.IsNullOrEmpty(RouteId) || cfg == null)
+        {
+            _route = null;
+            _cluster = null;
+            return;
+        }
+
+        _route = cfg.Routes.FirstOrDefault(r => string.Equals(r.RouteId, RouteId, StringComparison.Ordinal));
+        if (_route != null)
+        {
+            _transformsJson = JsonSerializer.Serialize(_route.Transforms, new JsonSerializerOptions { WriteIndented = true });
+            _cluster = cfg.Clusters.FirstOrDefault(c => string.Equals(c.ClusterId, _route.ClusterId, StringComparison.Ordinal));
+            if (_cluster != null)
+            {
+                // Serialize destinations addresses for quick view
+                var dests = _cluster.Destinations?.ToDictionary(kvp => kvp.Key, kvp => kvp.Value?.Address) ?? new();
+                _clusterDestinationsJson = JsonSerializer.Serialize(dests, new JsonSerializerOptions { WriteIndented = true });
+            }
+        }
+    }
+
+    private static string FormatEnumerable(IEnumerable<string>? seq)
+    {
+        return (seq == null || !seq.Any()) ? "<none>" : string.Join(", ", seq);
+    }
+
+    private void GoBack() => NavigationManager.NavigateTo("/routes");
+}
