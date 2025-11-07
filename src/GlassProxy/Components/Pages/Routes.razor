@@ -1,0 +1,39 @@
+﻿@page "/routes"
+@attribute [StreamRendering]
+
+@using System.Linq
+@using Yarp.ReverseProxy.Configuration
+@inject IProxyConfigProvider ProxyConfigProvider
+
+<PageTitle>Routes</PageTitle>
+
+<h1>Routes</h1>
+
+@if (_routes is null)
+{
+    <p><em>Loading...</em></p>
+}
+else if (_routes.Count == 0)
+{
+    <p><em>No routes registered in YARP.</em></p>
+}
+else
+{
+    <ul>
+        @foreach (var r in _routes)
+        {
+            <li><strong>@r.RouteId</strong> — <code>@(r.Match?.Path ?? "<no path>")</code></li>
+        }
+    </ul>
+}
+
+@code {
+    private IReadOnlyList<RouteConfig>? _routes;
+
+    protected override void OnInitialized()
+    {
+        // Read runtime config directly from YARP's IProxyConfigProvider (no reflection).
+        var cfg = ProxyConfigProvider?.GetConfig();
+        _routes = cfg?.Routes ?? [];
+    }
+}
